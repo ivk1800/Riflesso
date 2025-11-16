@@ -15,7 +15,6 @@ import org.jetbrains.kotlin.ir.expressions.impl.IrConstructorCallImpl
 import org.jetbrains.kotlin.ir.expressions.impl.IrGetEnumValueImpl
 import org.jetbrains.kotlin.ir.expressions.impl.IrGetValueImpl
 import org.jetbrains.kotlin.ir.expressions.impl.IrVarargImpl
-import org.jetbrains.kotlin.ir.expressions.impl.fromSymbolOwner
 import org.jetbrains.kotlin.ir.symbols.IrClassSymbol
 import org.jetbrains.kotlin.ir.types.classFqName
 import org.jetbrains.kotlin.ir.types.typeWith
@@ -293,6 +292,7 @@ class HighlightCallArgumentsBuilder(
                     symbol = ctor.symbol,
                     typeArgumentsCount = ctor.typeParameters.size,
                     constructorTypeArgumentsCount = ctor.typeParameters.size,
+                    valueArgumentsCount = 3,
                 )
 
                 // name
@@ -314,9 +314,9 @@ class HighlightCallArgumentsBuilder(
                 // value
                 val value = IrGetValueImpl(UNDEFINED_OFFSET, UNDEFINED_OFFSET, variable.symbol)
 
-                ctorCall.arguments[0] = name
-                ctorCall.arguments[1] = type
-                ctorCall.arguments[2] = value
+                ctorCall.putValueArgument(0, name)
+                ctorCall.putValueArgument(1, type)
+                ctorCall.putValueArgument(2, value)
                 ctorCall
             },
         )
@@ -327,8 +327,8 @@ class HighlightCallArgumentsBuilder(
             type = context.irBuiltIns.listClass.typeWith(paramStateSymbol.owner.defaultType),
             symbol = listOfSymbol,
         )
-        listCall.typeArguments[0] = paramStateSymbol.owner.defaultType
-        listCall.arguments[0] = vararg
+        listCall.putTypeArgument(0, paramStateSymbol.owner.defaultType)
+        listCall.putValueArgument(0, vararg)
         return listCall
     }
 }

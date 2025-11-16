@@ -6,7 +6,7 @@ plugins {
     alias(libs.plugins.compose.compiler)
     alias(libs.plugins.riflesso)
     alias(libs.plugins.compose)
-    alias(libs.plugins.hotReload)
+//    alias(libs.plugins.hotReload)
     alias(libs.plugins.kotlin.serialization)
     alias(libs.plugins.dependencyGuard)
 }

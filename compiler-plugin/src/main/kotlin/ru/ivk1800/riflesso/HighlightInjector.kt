@@ -15,11 +15,10 @@ import org.jetbrains.kotlin.ir.expressions.IrCall
 import org.jetbrains.kotlin.ir.expressions.IrFunctionExpression
 import org.jetbrains.kotlin.ir.expressions.impl.IrBlockImpl
 import org.jetbrains.kotlin.ir.expressions.impl.IrCallImpl
-import org.jetbrains.kotlin.ir.expressions.impl.fromSymbolOwner
 import org.jetbrains.kotlin.ir.symbols.IrSimpleFunctionSymbol
 import org.jetbrains.kotlin.ir.util.fqNameWhenAvailable
 import org.jetbrains.kotlin.ir.util.hasAnnotation
-import org.jetbrains.kotlin.ir.visitors.IrVisitor
+import org.jetbrains.kotlin.ir.visitors.IrElementVisitor
 import org.jetbrains.kotlin.name.CallableId
 import org.jetbrains.kotlin.name.FqName
 import org.jetbrains.kotlin.name.Name
@@ -37,7 +36,7 @@ import java.util.UUID
  */
 class HighlightInjector(
     private val context: IrPluginContext,
-) : IrVisitor<Unit, HighlightInjector.Data>() {
+) : IrElementVisitor<Unit, HighlightInjector.Data> {
     /**
      * A helper instance for building the argument list for the `highlight` function call.
      */
@@ -131,7 +130,7 @@ class HighlightInjector(
             val callablePackageName = callableFqName?.parent()?.asString()
             val parentFunctionName = parentFunctionFqName?.shortName()?.asString()
             val parentFunctionPackageName = parentFunctionFqName?.parent()?.asString()
-            val parameters = declaration.parameters
+            val parameters = declaration.valueParameters
             val variables = body.statements.getDirties()
             val fileEntry = irFile.fileEntry
 
@@ -305,7 +304,7 @@ class HighlightInjector(
             symbol = highlightSymbol,
         )
 
-        arguments.forEachIndexed { index, arg -> highlightCall.arguments[index] = arg }
+        arguments.forEachIndexed { index, arg -> highlightCall.putValueArgument(index, arg) }
         statementsToInject.add(indexToInject, highlightCall)
     }
 }

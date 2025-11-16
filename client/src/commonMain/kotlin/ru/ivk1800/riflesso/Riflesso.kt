@@ -25,7 +25,6 @@ import kotlinx.coroutines.isActive
 import kotlinx.serialization.json.Json
 import ru.ivk1800.riflesso.HighlightManager.Event
 import ru.ivk1800.riflesso.internal.HighlightEventMapper
-import kotlin.concurrent.atomics.ExperimentalAtomicApi
 import kotlin.time.Duration.Companion.seconds
 
 /**
@@ -47,7 +46,7 @@ internal expect val logger: Logger
  * It handles the connection lifecycle, including automatic reconnections and periodic pings.
  * Use the [initialize] method to start the client.
  */
-@OptIn(ExperimentalAtomicApi::class, ExperimentalCoroutinesApi::class, InternalRiflessoApi::class)
+@OptIn(ExperimentalCoroutinesApi::class, InternalRiflessoApi::class)
 object Riflesso {
     private val scope = CoroutineScope(Dispatchers.Default + CoroutineName("Riflesso") + SupervisorJob())
 

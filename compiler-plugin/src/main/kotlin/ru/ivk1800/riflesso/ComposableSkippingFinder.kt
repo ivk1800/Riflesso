@@ -4,7 +4,7 @@ import org.jetbrains.kotlin.ir.IrElement
 import org.jetbrains.kotlin.ir.declarations.IrSimpleFunction
 import org.jetbrains.kotlin.ir.expressions.IrCall
 import org.jetbrains.kotlin.ir.expressions.IrWhen
-import org.jetbrains.kotlin.ir.visitors.IrVisitorVoid
+import org.jetbrains.kotlin.ir.visitors.IrElementVisitorVoid
 import org.jetbrains.kotlin.name.Name
 
 /**
@@ -31,7 +31,7 @@ import org.jetbrains.kotlin.name.Name
  *  }
  * }</pre>
  */
-class ComposableSkippingFinder private constructor() : IrVisitorVoid() {
+class ComposableSkippingFinder private constructor() : IrElementVisitorVoid {
     private val irElementStack = ArrayDeque<IrElement>()
     private var result: Pair<IrCall, List<IrElement>>? = null
 
