@@ -1,0 +1,16 @@
+<!-- Plugin Configuration File. Read more: https://plugins.jetbrains.com/docs/intellij/plugin-configuration-file.html -->
+<idea-plugin>
+    <id>ru.ivk1800.riflesso</id>
+    <name>Riflesso</name>
+    <vendor>ivk1800</vendor>
+
+    <depends>com.intellij.modules.platform</depends>
+
+    <resource-bundle>messages.RiflessoBundle</resource-bundle>
+
+    <extensions defaultExtensionNs="com.intellij">
+        <toolWindow factoryClass="ru.ivk1800.riflesso.plugin.window.RiflessoWindowFactory" id="Riflesso"/>
+        <notificationGroup id="Riflesso" displayType="BALLOON"/>
+    </extensions>
+
+</idea-plugin>

@@ -1,0 +1,48 @@
+[versions]
+changelog = "2.4.0"
+intelliJPlatform = "2.7.1"
+android-compileSdk = "36"
+android-minSdk = "24"
+android-targetSdk = "36"
+agp = "8.8.0-alpha05"
+kotlin = "2.2.20"
+kotlinx-serialization = "1.9.0"
+kotlinx-coroutines = "1.10.2"
+ktor = "3.2.3"
+compose = "1.9.0-beta03"
+hotReload = "1.0.0-beta05"
+detekt = "1.23.7"
+buildconfig = "5.6.5"
+riflesso = "2.2.20-0.0.2"
+publish = "0.34.0"
+dependency-guard = "0.5.0"
+
+[libraries]
+kotlin-stdlib = { module = "org.jetbrains.kotlin:kotlin-stdlib", version.ref = "kotlin" }
+kotlinx-serialization-json = { module = "org.jetbrains.kotlinx:kotlinx-serialization-json", version.ref = "kotlinx-serialization" }
+
+kotlinx-coroutines-core = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-core", version.ref = "kotlinx-coroutines" }
+kotlinx-coroutines-swing = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-swing", version.ref = "kotlinx-coroutines" }
+
+ktor-server-websockets = { module = "io.ktor:ktor-server-websockets", version.ref = "ktor" }
+ktor-server-cio = { module = "io.ktor:ktor-server-cio", version.ref = "ktor" }
+ktor-client-websockets = { module = "io.ktor:ktor-client-websockets", version.ref = "ktor" }
+ktor-client-cio = { module = "io.ktor:ktor-client-cio", version.ref = "ktor" }
+ktor-network = { module = "io.ktor:ktor-network", version.ref = "ktor" }
+
+[plugins]
+androidLibrary = { id = "com.android.library", version.ref = "agp" }
+kotlin-serialization = { id = "org.jetbrains.kotlin.plugin.serialization", version.ref = "kotlin" }
+changelog = { id = "org.jetbrains.changelog", version.ref = "changelog" }
+intelliJPlatform = { id = "org.jetbrains.intellij.platform", version.ref = "intelliJPlatform" }
+kotlin = { id = "org.jetbrains.kotlin.jvm", version.ref = "kotlin" }
+multiplatform = { id = "org.jetbrains.kotlin.multiplatform", version.ref = "kotlin" }
+compose-compiler = { id = "org.jetbrains.kotlin.plugin.compose", version.ref = "kotlin" }
+compose = { id = "org.jetbrains.compose", version.ref = "compose" }
+hotReload = { id = "org.jetbrains.compose.hot-reload", version.ref = "hotReload" }
+detekt = { id = "io.gitlab.arturbosch.detekt", version.ref = "detekt" }
+buildconfig = { id = "com.github.gmazzo.buildconfig", version.ref = "buildconfig" }
+publish = { id = "com.vanniktech.maven.publish", version.ref = "publish" }
+riflesso = { id = "ru.ivk1800.riflesso", version.ref = "riflesso" }
+riflesso-noop = { id = "ru.ivk1800.riflesso-noop", version.ref = "riflesso" }
+dependencyGuard = { id = "com.dropbox.dependency-guard", version.ref = "dependency-guard" }
