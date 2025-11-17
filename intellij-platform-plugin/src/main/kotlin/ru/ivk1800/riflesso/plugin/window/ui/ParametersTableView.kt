@@ -6,6 +6,7 @@ import com.intellij.ui.components.JBScrollPane
 import com.intellij.ui.table.JBTable
 import com.intellij.util.ui.ColumnInfo
 import com.intellij.util.ui.ListTableModel
+import ru.ivk1800.riflesso.InternalRiflessoApi
 import ru.ivk1800.riflesso.ParamState
 import ru.ivk1800.riflesso.plugin.RiflessoBundle
 import ru.ivk1800.riflesso.plugin.window.ParameterItem
@@ -23,6 +24,7 @@ import javax.swing.ListSelectionModel
  * The table is configured to show the parameter's name, value, and its stability state,
  * providing localized text for the state. It provides a callback for handling click events on the items.
  */
+@OptIn(InternalRiflessoApi::class)
 class ParametersTableView : JBPanel<JBPanel<*>>() {
     /**
      * The underlying table model for the parameters table.

@@ -19,6 +19,7 @@ import kotlinx.coroutines.flow.onEach
 import kotlinx.coroutines.launch
 import ru.ivk1800.riflesso.plugin.HighlightRenderer.Rect
 import ru.ivk1800.riflesso.HighlightType
+import ru.ivk1800.riflesso.InternalRiflessoApi
 import java.util.UUID
 import kotlin.time.Duration.Companion.milliseconds
 
@@ -30,7 +31,7 @@ import kotlin.time.Duration.Companion.milliseconds
  * when enabled in the settings and are automatically cleared when the manager
  * is stopped or the editor changes.
  */
-@OptIn(ExperimentalCoroutinesApi::class)
+@OptIn(ExperimentalCoroutinesApi::class, InternalRiflessoApi::class)
 class HighlightManager(
     private val highlightRendererProvider: HighlightRendererProvider,
     private val clientConnectionManager: ClientConnectionManager,

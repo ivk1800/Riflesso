@@ -28,6 +28,7 @@ import kotlinx.coroutines.launch
 import kotlinx.serialization.json.Json
 import ru.ivk1800.riflesso.ConnectionEvent
 import ru.ivk1800.riflesso.HighlightEvent
+import ru.ivk1800.riflesso.InternalRiflessoApi
 
 /**
  * Manages a TCP server socket to receive and process highlight events from a client.
@@ -38,7 +39,7 @@ import ru.ivk1800.riflesso.HighlightEvent
  *
  * The manager implements [AutoCloseable] to ensure proper resource cleanup.
  */
-@OptIn(ExperimentalCoroutinesApi::class)
+@OptIn(ExperimentalCoroutinesApi::class, InternalRiflessoApi::class)
 class ClientConnectionManager : AutoCloseable {
     val scope = CoroutineScope(Dispatchers.Main + CoroutineName("ClientConnectionManager") + SupervisorJob())
 

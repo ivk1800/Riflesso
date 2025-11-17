@@ -22,6 +22,7 @@ import kotlinx.coroutines.flow.update
 import ru.ivk1800.riflesso.HighlightEvent
 import ru.ivk1800.riflesso.HighlightEvent.ValueDeclaration
 import ru.ivk1800.riflesso.HighlightType
+import ru.ivk1800.riflesso.InternalRiflessoApi
 import ru.ivk1800.riflesso.ParamState
 import ru.ivk1800.riflesso.plugin.ClientConnectionManager
 import ru.ivk1800.riflesso.plugin.RiflessoBundle
@@ -36,6 +37,7 @@ import java.io.File
  * and processing events from the [ClientConnectionManager]. It transforms raw
  * highlight events into a structured [RiflessoWindowState] that the UI can render.
  */
+@OptIn(InternalRiflessoApi::class)
 class RiflessoWindowViewModel(
     private val clientConnectionManager: ClientConnectionManager,
     private val service: RiflessoService,
@@ -368,6 +370,7 @@ data class CallableItem(
  * @param value The value of the parameter, or null if it's not available.
  * @param state The state of the parameter (e.g., stable, unstable).
  */
+@OptIn(InternalRiflessoApi::class)
 data class ParameterItem(
     val name: String,
     val value: Any?,
@@ -386,6 +389,7 @@ data class ParameterItem(
  * @param id The unique identifier for the callable.
  * @param lastParams A list of parameters from the most recent highlight event for this callable.
  */
+@OptIn(InternalRiflessoApi::class)
 private data class CallableInfo(
     val filePath: String,
     val startOffset: Int,
