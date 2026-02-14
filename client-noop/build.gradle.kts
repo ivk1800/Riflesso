@@ -48,6 +48,10 @@ publishing {
 android {
     namespace = providers.gradleProperty("pluginGroup").get()
     compileSdk = libs.versions.android.compileSdk.get().toInt()
+
+    defaultConfig {
+        minSdk = libs.versions.android.minSdk.get().toInt()
+    }
 }
 
 val isDev = gradle.startParameter.projectProperties["isDev"]?.toBoolean() != false
